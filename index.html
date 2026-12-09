@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কেক ওয়ার্কশপ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;800&display=swap">
+<style>
+:root{--bg:#e3f6ea;--card:#fff;--ink:#17302a;--pk:#ff4f87;--sun:#ffc93c;--mut:#4a695e;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d241d;--card:#16352b;--ink:#e8fff2;--mut:#9cc5b4}}
+:root[data-theme="dark"]{--bg:#0d241d;--card:#16352b;--ink:#e8fff2;--mut:#9cc5b4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 'Baloo Da 2','Noto Sans Bengali',system-ui,sans-serif}
+main{width:min(100% - 28px,560px);margin:0 auto;padding:24px 0 48px;display:grid;gap:18px}
+h1{font-size:clamp(34px,10vw,52px);line-height:1.12;margin:0 0 6px;font-weight:800;overflow-wrap:anywhere}
+h2{font-size:21px;margin:0 0 8px;font-weight:800}
+p{margin:0}.sub{color:var(--mut)}
+.c{background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px}
+.f{display:grid;gap:10px;grid-template-columns:1fr 1fr}.f label{display:grid;gap:2px;font-size:14px;color:var(--mut)}.f .w{grid-column:1/-1}
+input{font:inherit;padding:8px 10px;border:3px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);min-width:0}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--pk);width:100%}
+button{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:4px 12px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--sun);color:#17302a}
+input:focus-visible,button:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.stage{background:#cfeedd;border:3px solid var(--ink);border-radius:14px}.stage svg{display:block;width:100%;max-height:300px}
+.row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin-top:12px}.row>span{color:var(--mut);font-size:15px}
+.in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #17302a;margin-right:4px}
+.sw{width:34px;height:34px;padding:0;border-radius:50%}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--pk)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.t{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;background:var(--bg)}
+.t b{display:block;font-size:21px;line-height:1.25}.t span{font-size:14px;color:var(--mut)}
+.rc{margin-top:14px;border:3px dashed var(--ink);border-radius:8px;padding:10px 14px}
+.rc div{display:flex;justify-content:space-between;gap:12px;border-bottom:2px dotted var(--mut);padding:4px 0}
+.rc .tt{border:0;font-weight:800;font-size:19px;padding-top:8px}
+@media (prefers-reduced-motion:no-preference){.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk 1.1s ease-in-out infinite alternate}@keyframes fk{to{transform:scale(.85,1.12) rotate(5deg)}}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="h">শুভ জন্মদিন!</h1><p class="sub">আজ তোমার দিন। কেকটা নিজের মতো করে সাজিয়ে নাও, তারপর পার্টির হিসাব মিলিয়ে ফেলো।</p></header>
+<section class="c"><h2>কার জন্মদিন?</h2><div class="f"><label>নাম<input id="nm" maxlength="24" autocomplete="off"></label><label>শুভেচ্ছা পাঠাচ্ছে<input id="fr" maxlength="24" autocomplete="off"></label><label class="w">জন্মতারিখ<input id="db" type="date"></label></div></section>
+<section class="c"><h2>কেক সাজাও</h2><div class="stage"><svg id="cake" viewBox="0 -34 300 280" role="img" aria-label="তোমার কেক"></svg></div><p id="cn" class="sub"></p>
+<div class="row"><span>স্বাদ</span><div id="fl" class="in"></div></div>
+<div class="row"><span>স্তর</span><div class="in"><button id="lm" aria-label="স্তর কমাও">−</button><b id="ly"></b><button id="lp" aria-label="স্তর বাড়াও">+</button></div></div>
+<div class="row"><span>ক্রিম</span><div id="ic" class="in"></div></div>
+<div class="row"><span>টপিং</span><div id="tp" class="in"></div></div></section>
+<section class="c"><h2>পার্টির হিসাব</h2><label class="sub" style="display:grid;gap:4px">অতিথি: <b id="gn"></b><input id="gs" type="range" min="2" max="80" value="12"></label><div id="pt" class="g"></div><div id="rc" class="rc"></div><p class="sub" style="margin-top:8px;font-size:14px">দাম আনুমানিক, দোকানভেদে বদলাবে।</p></section>
+<section class="c"><h2>তোমার জীবনের হিসাব</h2><div id="st" class="g"></div></section>
+<footer class="sub" id="ft"></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),bn=n=>new Intl.NumberFormat('bn-BD').format(n),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const FL={ch:{c:'#7a4a32',n:'চকলেট',p:750},st:{c:'#ff7aa2',n:'স্ট্রবেরি',p:850},mg:{c:'#ffb627',n:'আম',p:800},ps:{c:'#8fd16b',n:'পেস্তা',p:950}};
+const IC=[['#ffd1e3','গোলাপি'],['#ffffff','সাদা'],['#bfe9ff','আকাশি'],['#fff0a8','হলুদ'],['#d9c8ff','বেগুনি']];
+const TP=[['cr','🍒','চেরি',60],['sr','⭐','তারা',40],['sp','✨','স্প্রিংকল',50]];
+const DAY=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const Z=[['কুম্ভ',20],['মীন',19],['মেষ',21],['বৃষ',20],['মিথুন',21],['কর্কট',21],['সিংহ',23],['কন্যা',23],['তুলা',23],['বৃশ্চিক',23],['ধনু',22],['মকর',22]];
+const BS=['গার্নেট','অ্যামিথিস্ট','অ্যাকোয়ামেরিন','হিরা','পান্না','মুক্তা','চুনি','পেরিডট','নীলা','ওপাল','পোখরাজ','ফিরোজা'];
+let S={nm:'',fr:'',dob:''},K={fl:'ch',L:2,ic:0,g:12,tp:{cr:1,sr:0,sp:1}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('cw1')))}catch(e){}
+try{const h=decodeURIComponent(location.hash.slice(1));if(h)S.nm=h.slice(0,24)}catch(e){}
+const dob=()=>{const d=new Date(S.dob+'T00:00:00');return S.dob&&!isNaN(d)&&d<=new Date()?d:null};
+const age=()=>{const d=dob(),n=new Date();if(!d)return 0;let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+const geo=()=>{const L=K.L,tw=232-(L-1)*40,a=age()||7;return{L,tw,a,top:212-L*44,c:Math.min(a,9,Math.floor((tw-56)/14)+1)}};
+function draw(){
+const{L,tw,a,top,c}=geo(),f=FL[K.fl].c,ic=IC[K.ic][0],tx=(300-tw)/2,s='stroke="#17302a" stroke-width="3"';
+let g=`<rect x="14" y="210" width="272" height="20" rx="10" fill="#fff" ${s}/>`;
+for(let i=0;i<L;i++){const w=232-i*40,x=(300-w)/2,y=212-(i+1)*44;
+g+=`<rect x="${x}" y="${y}" width="${w}" height="44" rx="10" fill="${f}" ${s}/>`;
+for(let j=0;j<5;j++)g+=`<rect x="${x+12+j*(w-36)/4}" y="${y+6}" width="12" height="${14+(j*7+i*5)%4*6}" rx="6" fill="${ic}" ${s}/>`;
+g+=`<rect x="${x}" y="${y}" width="${w}" height="14" rx="7" fill="${ic}" ${s}/>`;
+if(K.tp.sr)g+=`<text x="${x+w*.2}" y="${y+37}" font-size="16" text-anchor="middle">⭐</text><text x="${x+w*.8}" y="${y+37}" font-size="16" text-anchor="middle">⭐</text>`;
+if(K.tp.sp)for(let k=0;k<8;k++){const px=x+12+k*(w-30)/7;g+=`<rect x="${px}" y="${y+4}" width="7" height="3.5" rx="1.7" fill="${['#ff4f87','#2ec4b6','#7b5cff','#ffc93c'][k%4]}" transform="rotate(${k*37%60-30} ${px+3} ${y+6})"/>`}}
+if(K.tp.cr)for(const cx of[tx+12,tx+tw-12])g+=`<circle cx="${cx}" cy="${top-5}" r="8" fill="#e11d48" stroke="#17302a" stroke-width="2.5"/>`;
+for(let k=0;k<c;k++){const cx=c==1?150:tx+28+k*(tw-56)/(c-1);g+=`<rect x="${cx-4}" y="${top-30}" width="8" height="30" rx="3" fill="${k%2?'#4cc9f0':'#fff'}" stroke="#17302a" stroke-width="2.5"/><path class="fl" d="M${cx} ${top-52}q9 11 0 19q-9-8 0-19z" fill="#ff9f1c" stroke="#17302a" stroke-width="2"/>`}
+if(S.nm)g+=`<text x="150" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#17302a">${esc(S.nm)}</text>`;
+$('#cake').innerHTML=g;
+$('#cn').textContent=dob()?`${bn(a)} বছর, তাই ${bn(c)}টি মোমবাতি`+(a>c?' (বাকিগুলো জায়গায় কুলায়নি 😄)':''):'জন্মতারিখ দিলে মোমবাতি বয়স অনুযায়ী বসবে।'}
+function party(){
+const g=K.g,lb=Math.max(1,Math.ceil(g*.5)/2),f=FL[K.fl],{L,c}=geo(),tps=TP.filter(t=>K.tp[t[0]]);
+$('#gn').textContent=bn(g)+' জন';
+$('#pt').innerHTML=[[bn(lb)+' পাউন্ড','কেক লাগবে'],[bn(g+2)+' পিস','স্লাইস (দুটো বাড়তি)'],[bn(g*2)+' কাপ','চা বা কফি'],[bn(g+4)+' সেট','প্লেট ও কাঁটাচামচ']].map(([a,b])=>`<div class="t"><b>${a}</b><span>${b}</span></div>`).join('');
+const R=[[`কেক ${bn(lb)} পাউন্ড · ${f.n}`,lb*f.p],[`${bn(L)} স্তরের সাজ`,(L-1)*250],['টপিং: '+(tps.map(t=>t[1]+t[2]).join(' ')||'নেই'),tps.reduce((s,t)=>s+t[3],0)],[`মোমবাতি × ${bn(c)}`,c*5]];
+$('#rc').innerHTML=R.map(([a,b])=>`<div><span>${a}</span><span>৳${bn(b)}</span></div>`).join('')+`<div class="tt"><span>আনুমানিক মোট</span><span>৳${bn(R.reduce((s,r)=>s+r[1],0))}</span></div><p class="sub">পরিশোধ করবে: ${esc(S.fr||'আমি')} 😄</p>`}
+function stats(){
+const d=dob();if(!d){$('#st').innerHTML='<p class="sub">জন্মতারিখ দিলে জীবনের হিসাব এখানে দেখা যাবে।</p>';return}
+const D=Math.floor((new Date()-d)/864e5),m=d.getMonth(),z=d.getDate()>=Z[m][1]?Z[m][0]:Z[(m+11)%12][0];
+$('#st').innerHTML=[[bn(D)+' দিন','বেঁচে আছো'],[DAY[d.getDay()],'জন্মেছিলে এই বারে'],[z,'তোমার রাশি'],[BS[m],'জন্মপাথর'],[bn(Math.floor(D/29.53))+' বার','পূর্ণিমা পার করেছো (আনুমানিক)'],[bn(Math.round(D/100))+' কোটি','হৃদস্পন্দন (আনুমানিক)']].map(([a,b])=>`<div class="t"><b>${a}</b><span>${b}</span></div>`).join('')}
+function ctl(){
+$('#fl').innerHTML=Object.entries(FL).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==K.fl}"><i class="dot" style="background:${v.c}"></i>${v.n}</button>`).join('');
+$('#ic').innerHTML=IC.map(([c,n],i)=>`<button class="sw" data-i="${i}" aria-pressed="${i==K.ic}" aria-label="${n}" style="background:${c}"></button>`).join('');
+$('#tp').innerHTML=TP.map(([k,e,n])=>`<button data-k="${k}" aria-pressed="${!!K.tp[k]}">${e} ${n}</button>`).join('');
+$('#ly').textContent=bn(K.L)+' স্তর'}
+function ui(){$('#h').textContent='শুভ জন্মদিন'+(S.nm?', '+S.nm:'')+'!';$('#ft').textContent=S.fr?'শুভেচ্ছান্তে, '+S.fr:'';draw();party();stats()}
+const go=()=>{ctl();ui()},pick=(id,fn)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(b);go()}}};
+pick('#fl',b=>K.fl=b.dataset.k);pick('#ic',b=>K.ic=+b.dataset.i);pick('#tp',b=>K.tp[b.dataset.k]^=1);
+$('#lm').onclick=()=>{K.L=Math.max(1,K.L-1);go()};$('#lp').onclick=()=>{K.L=Math.min(4,K.L+1);go()};
+$('#gs').oninput=e=>{K.g=+e.target.value;party()};
+[['#nm','nm'],['#fr','fr'],['#db','dob']].forEach(([q,k])=>{const e=$(q);e.value=S[k]||'';e.oninput=()=>{S[k]=e.value.trim();try{localStorage.setItem('cw1',JSON.stringify(S))}catch(x){}ui()}});
+go();
+</script>
+</body>
+</html>
